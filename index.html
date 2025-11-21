@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGT Bank - Advanced Genetic Synthesis Technology Wallet</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0b1530, #000000, #ffffff); /* Blue, Black, White Gradient */
+            color: #ffffff; /* Default text color */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #4fc3f7; /* Light Blue */
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #81d4fa; /* Lighter Blue */
+            font-size: 1.1em;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .wallet-section {
+            background: rgba(40, 50, 80, 0.9); /* Semi-transparent blue panel */
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            width: 100%;
+            border: 1px solid #4fc3f7; /* Light blue border */
+        }
+
+        .section-title {
+            color: #4fc3f7; /* Light Blue */
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #e0f7fa; /* Light text */
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #4fc3f7;
+            background-color: #1a1f36; /* Darker background */
+            color: #ffffff;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            background-color: #0c2a4d; /* Dark blue button */
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        button:hover {
+            background-color: #1a3a5f; /* Slightly lighter blue on hover */
+        }
+
+        .info-box {
+            background: rgba(30, 40, 70, 0.7); /* Darker info panel */
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .info-box p {
+            margin: 5px 0;
+        }
+
+        .balance-display {
+            font-size: 1.2em;
+            color: #ffd166; /* Gold for emphasis */
+        }
+
+        .error {
+            color: #ff6b6b; /* Red for errors */
+        }
+
+        .success {
+            color: #51cf66; /* Green for success */
+        }
+
+        .link-button {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 12px;
+            background-color: #1a3a5f;
+            color: #e0f7fa;
+            text-decoration: none;
+            border-radius: 4px;
+            border: 1px solid #4fc3f7;
+        }
+
+        .link-button:hover {
+            background-color: #0c2a4d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>AGT Bank</h1>
+        <div class="subtitle">Banking for the Future</div>
+        <p>Earn free 0.000000008 Bitcoinayt (BTCYT)</p>
+    </div>
+
+    <div class="main-content">
+        <!-- Wallet Interaction Section -->
+        <div class="wallet-section">
+            <h2 class="section-title">Your AGT Wallet</h2>
+
+            <div class="form-group">
+                <label for="walletAddress">Wallet Address (J6...):</label>
+                <input type="text" id="walletAddress" placeholder="Enter your J6... address">
+            </div>
+            <button id="validateBtn">Validate Address</button>
+            <button id="generateBtn">Generate New Wallet</button>
+
+            <div id="walletInfo" class="info-box">
+                <p>Status: <span id="status">No wallet loaded. Please generate or enter one.</span></p>
+                <p>Wallet Type: <span id="walletType">-</span></p>
+                <p>Balance: <span id="balanceDisplay" class="balance-display">-</span></p>
+                <!-- Add a button to open the external wallet system -->
+                <a href="https://agtwallet-bestest.vercel.app/" target="_blank" class="link-button">Open Full Wallet System</a>
+            </div>
+
+            <div id="messageArea"></div>
+        </div>
+
+        <!-- Bank Features Section -->
+        <div class="wallet-section">
+            <h2 class="section-title">Bank Features</h2>
+            <p>Coming Soon: Deposits, Transfers, Interest...</p>
+            <p>Current Balance: <span id="bankBalanceDisplay" class="balance-display">0 AGT</span></p>
+            <button id="checkBankBalanceBtn" disabled>Check Bank Balance</button>
+        </div>
+
+        <!-- Instructions -->
+        <div class="wallet-section">
+            <h2 class="section-title">How It Works</h2>
+            <ol>
+                <li>Generate a new wallet or enter an existing J6... address.</li>
+                <li>Validate the address to confirm its format.</li>
+                <li>Use the "Open Full Wallet System" button to interact with your funds on the live wallet platform.</li>
+                <li>Earn free BTCYT through various activities.</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        // --- Simulated Wallet Interaction Logic ---
+        // In a real scenario, this would connect to your wallet backend or the agtwallet-bestest system directly.
+        // For now, it simulates validation/generation and provides a link to the external system.
+
+        const validateBtn = document.getElementById('validateBtn');
+        const generateBtn = document.getElementById('generateBtn');
+        const walletAddressInput = document.getElementById('walletAddress');
+        const statusSpan = document.getElementById('status');
+        const walletTypeSpan = document.getElementById('walletType');
+        const balanceDisplay = document.getElementById('balanceDisplay');
+        const messageArea = document.getElementById('messageArea');
+        const checkBankBalanceBtn = document.getElementById('checkBankBalanceBtn');
+
+        // Simple validation for J6 address format (starts with J6, length 52, alphanumeric)
+        function isValidJ6Address(address) {
+            const regex = /^J6[a-zA-Z0-9]{50}$/;
+            return regex.test(address);
+        }
+
+        // --- Simulated Wallet Generation (Client-side, BIP-39 style) ---
+        // This is a placeholder. A full BIP-39 implementation is complex.
+        // The agtwallet-bestest.vercel.app likely handles this.
+        function generateSimulatedWallet() {
+            // Generate a random 50-character alphanumeric string
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let address = 'J6';
+            for (let i = 0; i < 50; i++) {
+                address += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return address;
+        }
+
+        // Handle Validate Button Click
+        validateBtn.addEventListener('click', () => {
+            const address = walletAddressInput.value.trim();
+            messageArea.innerHTML = ''; // Clear previous messages
+
+            if (isValidJ6Address(address)) {
+                statusSpan.textContent = 'Valid J6 Address';
+                statusSpan.className = 'success'; // Add success class
+                walletTypeSpan.textContent = 'AGT Wallet';
+                // Simulate fetching balance from external system (not possible via JS alone without backend)
+                balanceDisplay.textContent = 'Balance Unknown (Check External Wallet)';
+                checkBankBalanceBtn.disabled = false; // Enable bank balance check if wallet is loaded
+            } else {
+                statusSpan.textContent = 'Invalid Address Format';
+                statusSpan.className = 'error'; // Add error class
+                walletTypeSpan.textContent = '-';
+                balanceDisplay.textContent = '-';
+                checkBankBalanceBtn.disabled = true;
+            }
+        });
+
+        // Handle Generate Button Click
+        generateBtn.addEventListener('click', () => {
+            const newAddress = generateSimulatedWallet();
+            walletAddressInput.value = newAddress;
+            messageArea.innerHTML = `<p class="success">New wallet address generated: ${newAddress}. Remember to secure your private key!</p>`;
+            // Automatically validate the generated address
+            statusSpan.textContent = 'Generated & Valid J6 Address';
+            statusSpan.className = 'success';
+            walletTypeSpan.textContent = 'AGT Wallet (Newly Generated)';
+            balanceDisplay.textContent = '0.000000000 AGT (New Wallet)';
+            checkBankBalanceBtn.disabled = false; // Enable bank balance check
+        });
+
+        // Handle Check Bank Balance Button Click (Simulated)
+        checkBankBalanceBtn.addEventListener('click', () => {
+            // Simulate fetching bank balance (requires backend integration)
+            // For now, just show a message indicating it's linked to the external wallet
+             messageArea.innerHTML = `<p class="info-box">Bank balance check requires integration with the wallet system. Please use the 'Open Full Wallet System' button to manage funds.</p>`;
+        });
+
+        // Initialize wallet info display
+        statusSpan.textContent = 'No wallet loaded. Please generate or enter one.';
+        walletTypeSpan.textContent = '-';
+        balanceDisplay.textContent = '-';
+
+    </script>
+
+</body>
+</html>>
